@@ -7,10 +7,11 @@ use App\Http\Controllers\Auth\TwoFactorController;
 use App\Http\Controllers\RestaurantController;
 use App\Http\Controllers\ApiLogController;
 
+Route::post('/2fa/verify', [TwoFactorController::class, 'verify']);
+
 Route::prefix('auth')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
     Route::post('/login',    [AuthController::class, 'login']);
-    Route::post('/2fa/verify', [TwoFactorController::class, 'verify']);
 });
 
 Route::middleware(['auth:api', 'api.logger'])->group(function () {

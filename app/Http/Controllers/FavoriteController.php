@@ -50,7 +50,7 @@ class FavoriteController extends Controller
         if ($exists) {
             return response()->json([
                 'status'  => 'error',
-                'message' => 'Restoran sudah ada di daftar favorit.',
+                'message' => 'Restaurant already exist on favorite.',
             ], 422);
         }
 
@@ -59,7 +59,7 @@ class FavoriteController extends Controller
         if (empty($restaurantData)) {
             return response()->json([
                 'status'  => 'error',
-                'message' => 'Restoran tidak ditemukan.',
+                'message' => 'Restaurant cannot be found',
             ], 404);
         }
 
@@ -72,7 +72,7 @@ class FavoriteController extends Controller
 
         return response()->json([
             'status'  => 'success',
-            'message' => "Restoran \"{$favorite->restaurant_name}\" berhasil ditambahkan ke favorit.",
+            'message' => "Restaurant {$favorite->restaurant_name} has been added to favorite.",
             'data'    => $this->formatFavorite($favorite),
         ], 201);
     }
@@ -103,7 +103,7 @@ class FavoriteController extends Controller
 
         return response()->json([
             'status'  => 'success',
-            'message' => 'Catatan favorit berhasil diperbarui.',
+            'message' => 'Note on favorite has beed updated.',
             'data'    => $this->formatFavorite($favorite->fresh()),
         ]);
     }
@@ -118,7 +118,7 @@ class FavoriteController extends Controller
 
         return response()->json([
             'status'  => 'success',
-            'message' => "Restoran \"{$name}\" dihapus dari favorit.",
+            'message' => "Restaurant {$name} has been removed from favorite.",
         ]);
     }
 
@@ -133,7 +133,7 @@ class FavoriteController extends Controller
 
         return response()->json([
             'status'  => 'success',
-            'message' => "Restoran \"{$name}\" dihapus dari favorit.",
+            'message' => "data favorite has been deleted",
         ]);
     }
 
@@ -160,7 +160,7 @@ class FavoriteController extends Controller
         if (empty($freshData)) {
             return response()->json([
                 'status'  => 'error',
-                'message' => 'Tidak dapat mengambil data terbaru dari Zomato.',
+                'message' => 'Cannot get data from Zomato.',
             ], 502);
         }
 
@@ -171,7 +171,7 @@ class FavoriteController extends Controller
 
         return response()->json([
             'status'  => 'success',
-            'message' => 'Data restoran berhasil diperbarui.',
+            'message' => 'Data restaurant has been updated.',
             'data'    => $this->formatFavorite($favorite->fresh()),
         ]);
     }
